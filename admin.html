@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8f1ed"><title>مريم للمنتوجات الطبيعية مئة بالمئة | لوحة التحكم</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-body admin-locked">
+<section class="admin-login" id="adminLogin" aria-labelledby="loginTitle">
+  <form class="admin-login-card" id="adminLoginForm" autocomplete="on">
+    <div class="login-mark">م</div>
+    <p class="eyebrow">مريم للمنتوجات الطبيعية مئة بالمئة · ADMIN</p>
+    <h1 id="loginTitle">دخول المسؤول</h1>
+    <p class="login-description">هذه المنطقة مخصصة لإدارة المتجر فقط.</p>
+    <label for="adminUsername">اسم المستخدم</label>
+    <input id="adminUsername" name="username" type="text" autocomplete="username" required maxlength="60" placeholder="اسم المستخدم">
+    <label for="adminPassword">كلمة المرور</label>
+    <div class="password-field">
+      <input id="adminPassword" name="password" type="password" autocomplete="current-password" required maxlength="200" placeholder="كلمة المرور">
+      <button class="password-toggle" type="button" id="toggleAdminPassword" aria-label="إظهار كلمة المرور" aria-pressed="false">إظهار</button>
+    </div>
+    <button class="primary-btn full" type="submit" id="adminLoginSubmit">تسجيل الدخول</button>
+    <p class="login-error" id="adminLoginError" role="alert" aria-live="polite"></p>
+    <a class="login-home" href="./index.html">العودة إلى المتجر</a>
+  </form>
+</section>
+<div id="adminApp" hidden>
+<div class="topline">مريم للمنتوجات الطبيعية مئة بالمئة · لوحة إدارة المتجر</div>
+<header class="header"><a class="brand" href="./index.html" target="_self"><span class="brand-mark">م</span><span>MARYAM <b>إدارة المتجر</b></span></a><div class="admin-header-actions"><button type="button" class="logout-btn" id="adminLogoutBtn">تسجيل الخروج</button><a class="back-link" href="./index.html" target="_self" onclick="return openStoreHome(event)">← العودة إلى المتجر</a></div></header>
+<main class="admin-main">
+  <nav class="admin-page-nav" aria-label="أقسام لوحة التحكم">
+    <a href="#dashboard" data-admin-page="dashboard"><span>⌂</span><b>الرئيسية</b><small>ملخص المتجر</small></a>
+    <a href="#products" data-admin-page="products"><span>▦</span><b>إدارة المنتجات</b><small>إضافة وتعديل المنتجات</small></a>
+    <a href="#orders" data-admin-page="orders"><span>▤</span><b>طلبات الزبائن</b><small>متابعة الطلبات</small></a>
+    <a href="#settings" data-admin-page="settings"><span>⚙</span><b>إعدادات المتجر</b><small>الفئات والتوصيل وواتساب</small></a>
+    <a href="#design" data-admin-page="design"><span>✿</span><b>تخصيص الواجهة</b><small>الألوان والأيقونات والخطوط</small></a>
+  </nav>
+  <div class="admin-page" id="adminPageDashboard" data-page="dashboard">
+  <section class="admin-intro"><div><p class="eyebrow">CONTROL CENTER</p><h1>لوحة <span>التحكم</span></h1><p>إدارة المنتجات ومتابعة طلبات الزبائن من مكان واحد.</p></div><span class="admin-live">نسخة تجريبية محلية</span></section>
+  <section class="stats-grid">
+    <article class="stat-card"><small>عدد المنتجات</small><strong id="statProducts">0</strong></article>
+    <article class="stat-card"><small>إجمالي الطلبات</small><strong id="statOrders">0</strong></article>
+    <article class="stat-card"><small>طلبات قيد المعالجة</small><strong id="statPending">0</strong></article>
+    <article class="stat-card"><small>قيمة الطلبات المسجلة</small><strong id="statRevenue">0 د.م</strong></article>
+  </section>
+  <div class="dashboard-shortcuts"><a href="#products" data-admin-page="products">إدارة المنتجات ←</a><a href="#orders" data-admin-page="orders">عرض الطلبات ←</a><a href="#settings" data-admin-page="settings">إعدادات المتجر ←</a><a href="#design" data-admin-page="design">تخصيص الواجهة ←</a></div>
+  </div>
+  <div class="admin-page" id="adminPageSettings" data-page="settings" hidden>
+  <div class="admin-page-heading"><p class="eyebrow">STORE SETTINGS</p><h1>إعدادات المتجر</h1><p>إدارة فئات المنتجات والأنواع والأسعار والتوصيل ووسيلة استقبال الطلبات.</p></div>
+  <section class="admin-section settings-section">
+    <div class="admin-section-head"><div><p class="eyebrow">STORE SETTINGS</p><h2>إعدادات المتجر العامة</h2></div><span class="admin-live">تحكم كامل</span></div>
+    <form id="storeSettingsForm" class="settings-form">
+      <div class="settings-grid">
+        <label>فئات المنتجات (كل فئة في سطر)<textarea id="settingCategories" rows="5" placeholder="العناية بالبشرة&#10;العناية بالشعر"></textarea></label>
+        <label>أنواع المنتجات (كل نوع في سطر)<textarea id="settingTypes" rows="5" placeholder="شامبو&#10;زيت&#10;صابون"></textarea></label>
+        <label>الفئات السعرية (الاسم | الحد الأدنى | الحد الأقصى)<textarea id="settingPriceRanges" rows="5" placeholder="اقتصادي | 0 | 50&#10;متوسط | 51 | 150&#10;مميز | 151 | "></textarea></label>
+        <label>مناطق التوصيل (اسم المنطقة | السعر بالدرهم)<textarea id="settingDeliveryZones" rows="5" placeholder="داخل المدينة | 20&#10;خارج المدينة | 35"></textarea></label>
+      </div>
+      <label>رقم WhatsApp لاستقبال الطلبات (بصيغة دولية دون +)<input id="settingWhatsapp" type="text" inputmode="numeric" maxlength="20" placeholder="2126XXXXXXXX"></label>
+      <p class="admin-hint">تُستخدم الفئات والأنواع في نموذج إضافة المنتجات وفلاتر المتجر. وتُستخدم الفئات السعرية في البحث، ورسوم التوصيل في حساب إجمالي الطلب. اكتبي كل عنصر في سطر مستقل.</p>
+      <button class="primary-btn" type="submit">حفظ إعدادات المتجر</button>
+    </form>
+  </section>
+  </div>
+  <div class="admin-page" id="adminPageDesign" data-page="design" hidden>
+  <div class="admin-page-heading"><p class="eyebrow">STORE DESIGN STUDIO</p><h1>تخصيص واجهة المتجر</h1><p>عدّلي مظهر المتجر وشاهدي معاينة قبل حفظ التغييرات.</p></div>
+  <section class="admin-section design-section" id="designCustomizer">
+    <div class="admin-section-head"><div><p class="eyebrow">STORE DESIGN STUDIO</p><h2>تخصيص واجهة المتجر</h2><p class="admin-hint">غيّري الألوان والخلفيات والأيقونات وشكل الأزرار، وشاهدي معاينة قبل الحفظ.</p></div><span class="admin-live">معاينة مباشرة</span></div>
+    <div class="design-layout">
+      <form id="designForm" class="design-controls">
+        <div class="design-control-grid">
+          <label>لون خلفية الصفحة<input id="designBg" type="color" value="#f6f7f0"></label>
+          <label>اللون الرئيسي للأزرار والأيقونات<input id="designAccent" type="color" value="#496b4c"></label>
+          <label>لون النصوص<input id="designText" type="color" value="#29372d"></label>
+          <label>خلفية القسم الرئيسي<input id="designHero" type="color" value="#e3eadc"></label>
+          <label>خلفية بطاقات المنتجات<input id="designCard" type="color" value="#eef2e9"></label>
+          <label>لون الإطار والتفاصيل<input id="designLine" type="color" value="#dce4d7"></label>
+        </div>
+        <div class="design-control-grid design-text-controls">
+          <label>أيقونة البحث<input id="designSearchIcon" maxlength="4" value="⌕" placeholder="⌕"></label>
+          <label>أيقونة السلة<input id="designCartIcon" maxlength="8" value="🛍️" placeholder="🛍️"></label>
+          <label>أيقونة القائمة<input id="designMenuIcon" maxlength="4" value="☰" placeholder="☰"></label>
+          <label>رمز العلامة التجارية<input id="designLogo" maxlength="4" value="م" placeholder="م"></label>
+          <label>شكل الأزرار<select id="designRadius"><option value="0px">مربعة</option><option value="4px" selected>ناعمة قليلاً</option><option value="14px">مستديرة</option><option value="30px">دائرية</option></select></label>
+          <label>نوع الخط<select id="designFont"><option value="IBM Plex Sans Arabic">IBM Plex Sans Arabic</option><option value="Arial">Arial</option><option value="Tahoma">Tahoma</option><option value="Georgia">Georgia</option></select></label>
+        </div>
+        <div class="design-actions"><button class="primary-btn" type="submit">حفظ ونشر التصميم</button><button class="secondary-btn" type="button" id="resetDesignBtn">استعادة التصميم الأصلي</button></div>
+        <p class="admin-hint" id="designStatus" role="status">التعديلات تظهر في المعاينة، ولا تُحفظ في المتجر إلا عند الضغط على حفظ.</p>
+      </form>
+      <div class="design-preview-wrap"><div class="preview-label">معاينة شكل المتجر</div><div class="store-mini-preview" id="storeMiniPreview">
+        <div class="mini-topline">عناية مستوحاة من الطبيعة</div><div class="mini-header"><b><span id="previewLogo">م</span> مريم للمنتوجات الطبيعية</b><span><i id="previewSearch">⌕</i> <i id="previewCart">🛍️</i> <i id="previewMenu">☰</i></span></div>
+        <div class="mini-hero"><small>متجر مريم</small><h3>عناية طبيعية<br>بكل بساطة</h3><p>منتجات مختارة بعناية من الطبيعة</p><span>تسوقي الآن ←</span></div>
+        <div class="mini-benefits"><b>♡ مكونات مختارة</b><b>✿ عناية واهتمام</b></div><div class="mini-products"><div></div><div></div><div></div></div>
+      </div></div>
+    </div>
+  </section>
+  </div>
+  <div class="admin-page" id="adminPageProducts" data-page="products" hidden>
+  <div class="admin-page-heading"><p class="eyebrow">CATALOG</p><h1>إدارة المنتجات</h1><p>أضيفي المنتجات أو عدّلي الصور والتفاصيل والأسعار.</p></div>
+  <section class="admin-section">
+    <div class="admin-section-head"><div><p class="eyebrow">CATALOG</p><h2>إدارة المنتجات</h2></div><button class="primary-btn" id="addProductBtn">+ إضافة منتج</button></div>
+    <div class="table-wrap"><table><thead><tr><th>المنتج</th><th>التصنيف</th><th>السعر</th><th>الإجراءات</th></tr></thead><tbody id="productsTable"></tbody></table></div>
+  </section>
+  </div>
+  <div class="admin-page" id="adminPageOrders" data-page="orders" hidden>
+  <div class="admin-page-heading"><p class="eyebrow">ORDERS</p><h1>طلبات الزبائن</h1><p>راجعي الطلبات المسجلة وحدّثي حالة كل طلب.</p></div>
+  <section class="admin-section">
+    <div class="admin-section-head"><div><p class="eyebrow">ORDERS</p><h2>طلبات الزبائن</h2></div><button class="secondary-btn" id="exportBtn">تصدير CSV</button></div>
+    <div class="table-wrap"><table><thead><tr><th>رقم الطلب</th><th>الزبون</th><th>الهاتف</th><th>المدينة</th><th>المجموع</th><th>الحالة</th><th>التفاصيل</th></tr></thead><tbody id="ordersTable"></tbody></table></div>
+    <p class="admin-hint">الطلبات التي تظهر هنا هي الطلبات المسجلة في نفس المتصفح فقط. يلزم خادم وقاعدة بيانات حتى تصل طلبات الزبائن من أجهزتهم إلى لوحة الإدارة.</p>
+  </section>
+  </div>
+</main>
+
+<div class="admin-modal" id="productModal">
+ <form id="productForm">
+  <div class="modal-head"><div><p class="eyebrow">PRODUCT DETAILS</p><h2 id="productModalTitle">إضافة منتج</h2></div><button type="button" class="close-btn" id="productModalClose">×</button></div>
+  <input type="hidden" name="id">
+  <label>اسم المنتج<input name="name" required maxlength="70" placeholder="مثلاً: زيت الأركان الطبيعي"></label>
+  <label>وصف المنتج
+    <textarea name="description" rows="4" maxlength="500" placeholder="اكتب المكونات المؤكدة، المصدر، طريقة الاستعمال والتنبيهات..."></textarea>
+    <small>يمكنك كتابة وصف يصل إلى 500 حرف.</small>
+  </label>
+  <label>نوع المنتج<select name="type" required><option>شامبو</option><option>زيت</option><option>صابون</option><option>كريم</option><option>ماسك</option><option>جل</option><option>ماء نباتي</option><option>خلطة أعشاب</option><option>بلسم</option><option>مقشر</option><option>أخرى</option></select></label>
+  <label>فئة المنتج<select name="category" required><option>العناية بالبشرة</option><option>زيوت طبيعية</option><option>الصابون الطبيعي</option><option>العناية بالشعر</option></select></label>
+  <label>السعر بالدرهم المغربي<input name="price" type="number" min="1" step="1" required placeholder="199"></label>
+  <label>رمز أو إيموجي للمنتج<input name="symbol" maxlength="8" placeholder="◉"></label>
+  <label>شارة المنتج<input name="tag" maxlength="25" placeholder="جديد"></label>
+  <label class="image-upload-label">صور المنتج (يمكن اختيار أكثر من صورة)
+    <input id="productImage" type="file" accept="image/*" multiple>
+    <small>اختاري عدة صور دفعة واحدة. ستظهر الصور في معرض داخل صفحة المنتج، ويمكن للزائر تكبير كل صورة.</small>
+  </label>
+  <div class="image-preview-wrap" id="imagePreviewWrap" hidden>
+    <div class="admin-image-gallery" id="imagePreviewList"></div>
+    <button type="button" class="secondary-btn" id="removeProductImage">إزالة جميع الصور</button>
+  </div>
+  <p class="admin-hint">الصورة تحفظ في هذا المتصفح والجهاز. لا تكتبي «طبيعي 100%» أو «عضوي» إلا إذا كانت لديك وثائق موثوقة تؤكد ذلك للمنتج ومكوناته.</p>
+  <button class="primary-btn full" type="submit">حفظ المنتج</button>
+ </form>
+</div>
+<div class="admin-modal" id="orderModal"><div class="order-detail"><div class="modal-head"><h2>تفاصيل الطلب</h2><button class="close-btn" id="orderModalClose">×</button></div><div id="orderDetailContent"></div></div></div>
+<div class="toast" id="adminToast" role="status"></div>
+<script>
+function openStoreHome(event){
+  // Relative navigation works when the whole project folder is extracted or hosted.
+  // A content:// temporary preview cannot resolve sibling files; show a clear hint.
+  if (location.protocol === "content:") {
+    event.preventDefault();
+    alert("افتح ملف ZIP واستخرج المجلد كاملاً أولاً، ثم افتح maryam_store/index.html. لا تفتح admin.html من معاينة الملفات المؤقتة.");
+    return false;
+  }
+  return true;
+}
+</script>
+<script src="./admin-auth.js"></script>
+<script src="./admin.js"></script>
+</div>
+</body></html>

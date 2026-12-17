@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f1ed">
+  <meta name="description" content="مريم للمنتوجات الطبيعية مئة بالمئة - متجر لمنتجات العناية الطبيعية في المغرب.">
+  <title>مريم للمنتوجات الطبيعية مئة بالمئة | منتجات طبيعية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="topline">عناية مستوحاة من الطبيعة · التوصيل لجميع أنحاء المغرب · الدفع عند الاستلام</div>
+  <header class="header">
+    <a class="brand" href="#" aria-label="مريم للمنتوجات الطبيعية مئة بالمئة الصفحة الرئيسية"><span class="brand-mark">م</span><span>مريم للمنتوجات الطبيعية مئة بالمئة</span></a>
+    <nav class="desktop-nav" id="desktopNav"><a href="#home">الرئيسية</a><a href="#products">المنتجات</a><a href="#about">من نحن</a></nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="searchToggle" aria-label="بحث">⌕</button>
+      <button class="cart-trigger" id="cartToggle">السلة <span id="cartCount">0</span></button>
+      <button class="menu-btn" id="menuToggle" aria-label="القائمة">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow">مريم للمنتوجات الطبيعية مئة بالمئة · عناية أقرب إلى الطبيعة</p>
+        <h1>عناية طبيعية<br><span>بكل بساطة.</span></h1>
+        <p class="hero-text">اكتشفي منتجات العناية المستوحاة من الطبيعة، من الزيوت النباتية والصابون الطبيعي إلى مستحضرات العناية بالبشرة والشعر.</p>
+        <a class="primary-btn" href="#products">تسوقي الآن <span>←</span></a>
+        <div class="hero-points"><span>✓ منتجات مختارة بعناية</span><span>✓ الدفع عند الاستلام</span></div>
+      </div>
+      <div class="hero-art">
+        <div class="hero-orbit"></div>
+        <div class="hero-card"><span class="hero-card-label">NATURAL CARE</span><div class="hero-monogram">✿<span>.</span></div><span class="hero-card-bottom">CARE FROM NATURE.</span></div>
+        <div class="floating-tag">مريم للمنتوجات الطبيعية مئة بالمئة<br><small>طبيعة ونقاء</small></div>
+      </div>
+    </section>
+
+    <section class="benefits">
+      <div><span class="benefit-icon">♡</span><p><b>مكونات مختارة</b><small>عناية مستوحاة من الطبيعة</small></p></div>
+      <div><span class="benefit-icon">د.م</span><p><b>الدفع عند الاستلام</b><small>ادفعي عند وصول طلبك</small></p></div>
+      <div><span class="benefit-icon">✿</span><p><b>بساطة واهتمام</b><small>نحن هنا لمساعدتك</small></p></div>
+    </section>
+
+    <section class="products-section" id="products">
+      <div class="section-heading">
+        <div><p class="eyebrow">اكتشفي مجموعتنا</p><h2>الطبيعة <span>في روتينك</span></h2></div>
+        <div class="shop-tools">
+          <label class="search-box" id="searchBox"><span>⌕</span><input id="searchInput" type="search" placeholder="ابحث عن منتج..."></label>
+          <details class="filter-dropdown" id="filterDropdown">
+            <summary><span aria-hidden="true">☷</span> تصفية المنتجات <span class="filter-chevron" aria-hidden="true">⌄</span></summary>
+            <div class="filter-dropdown-panel">
+      <div class="advanced-filters" aria-label="تصفية المنتجات">
+        <label>نوع المنتج
+          <select id="typeFilter"><option value="الكل">جميع الأنواع</option></select>
+        </label>
+        <label>فئة المنتج
+          <select id="categoryFilter"><option value="الكل">جميع الفئات</option></select>
+        </label>
+        <label>الفئة السعرية
+          <select id="priceRangeFilter"><option value="الكل">كل الأسعار</option></select>
+        </label>
+        <label>السعر الأدنى (د.م)
+          <input id="minPrice" type="number" min="0" step="1" inputmode="numeric" placeholder="0">
+        </label>
+        <label>السعر الأقصى (د.م)
+          <input id="maxPrice" type="number" min="0" step="1" inputmode="numeric" placeholder="بدون حد">
+        </label>
+        <button class="clear-filters" id="clearFilters" type="button">مسح الفلاتر</button>
+      </div>
+            </div>
+          </details>
+        </div>
+      </div>
+      <div class="filters" id="filters" hidden><button class="filter active" data-category="الكل">كل الفئات</button></div>
+      <p class="filter-results" id="filterResults" aria-live="polite"></p>
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+
+    <section class="banner" id="about">
+      <div><p class="eyebrow">NATURAL CARE EXPERIENCE</p><h2>اختاري البساطة.<br>واعتني بنفسك.</h2><p>منتجات عناية مختارة بعناية، مع معلومات واضحة عن المكونات وطريقة الاستخدام.</p></div>
+      <div class="banner-stamp">م<br><small>STORE</small></div>
+    </section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#"><span class="brand-mark">م</span><span>مريم للمنتوجات الطبيعية مئة بالمئة</span></a><p>© <span id="year"></span> مريم للمنتوجات الطبيعية مئة بالمئة. جميع الحقوق محفوظة.</p><span>صُنع للتسوق بسهولة في المغرب.</span></footer>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="سلة المشتريات">
+    <div class="drawer-head"><h2>سلة المشتريات</h2><button class="close-btn" id="cartClose">×</button></div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-bottom"><div class="total-line"><span>المجموع</span><b id="cartTotal">0 د.م</b></div><button class="primary-btn full" id="checkoutBtn">إتمام الطلب <span>←</span></button><small>الدفع نقداً عند الاستلام.</small></div>
+  </aside>
+
+  <section class="checkout-modal" id="checkoutModal" aria-label="إتمام الطلب">
+    <div class="modal-head"><div><p class="eyebrow">خطوة أخيرة</p><h2>معلومات التوصيل</h2></div><button class="close-btn" id="checkoutClose">×</button></div>
+    <form id="checkoutForm">
+      <label>الاسم الكامل<input name="name" required minlength="3" placeholder="الاسم الكامل"></label>
+      <label>رقم الهاتف<input name="phone" required inputmode="tel" pattern="(\+212|0)[5-7][0-9]{8}" placeholder="06XXXXXXXX"></label>
+      <label>المدينة<select name="city" required><option value="">اختر المدينة</option><option>الدار البيضاء</option><option>الرباط</option><option>سلا</option><option>مراكش</option><option>فاس</option><option>طنجة</option><option>أكادير</option><option>مكناس</option><option>وجدة</option><option>القنيطرة</option><option>تطوان</option><option>الجديدة</option><option>بني ملال</option><option>مدينة أخرى</option></select></label>
+      <label>منطقة التوصيل<select name="deliveryZone" id="deliveryZone" required><option value="">اختر منطقة التوصيل</option></select></label>
+      <label>العنوان بالتفصيل<textarea name="address" required rows="3" placeholder="الحي، الشارع، رقم المنزل..."></textarea></label>
+      <label>ملاحظات إضافية <small>(اختياري)</small><textarea name="notes" rows="2" placeholder="أي تفاصيل تساعد في التوصيل"></textarea></label>
+      <div class="checkout-total"><span>مجموع المنتجات</span><b id="checkoutSubtotal">0 د.م</b></div>
+      <div class="checkout-total"><span>مصاريف التوصيل</span><b id="deliveryFee">اختر المنطقة</b></div>
+      <div class="checkout-total"><strong>المبلغ الإجمالي</strong><b id="checkoutTotal">0 د.م</b></div>
+      <button class="primary-btn full" type="submit">تأكيد وإرسال الطلب عبر WhatsApp <span>←</span></button>
+      <p class="form-note">بعد التأكيد ستفتح WhatsApp برسالة الطلب جاهزة إلى المتجر. اضغط «إرسال» داخل WhatsApp لإتمام الإرسال. كما تُحفظ نسخة تجريبية من الطلب في هذا المتصفح فقط.</p>
+      <p class="form-error" id="formError" role="alert"></p>
+    </form>
+  </section>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="./app.js"></script>
+</body>
+</html>

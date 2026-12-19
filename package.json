@@ -1,0 +1,16 @@
+{
+  "name": "maryam_store",
+  "version": "1.0.0",
+  "description": "متجر تجريبي لمنتجات العناية الطبيعية باللغة العربية، باتجاه RTL، وتصميم نباتي هادئ بدرجات الأخضر والكريمي ولمسات ترابية، مع: - عرض منتجات تجريبية والبحث والتصفية. - سلة مشتريات محفوظة في المتصفح. - نموذج طلب بالدفع عند الاستلام. - حفظ الطلبات محلياً في `localStorage`.",
+  "main": "admin-auth.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "firebase": "^13.5.1"
+  }
+}
